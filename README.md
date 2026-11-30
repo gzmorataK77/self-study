@@ -37,6 +37,8 @@ description: 一句话摘要
 
 frontmatter 全部可选；缺失时自动从标题、文件修改时间等推断。详细说明见 `docs/guides/kb-usage.md`。
 
+想了解整体设计与扩展方向，见 `docs/architecture/framework-intro.md`。
+
 ## 生成物
 
 | 文件 | 说明 |
