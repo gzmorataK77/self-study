@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的知识库</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#1f2329;--muted:#646a73;--line:#e5e6eb;--accent:#2563eb;--accent-soft:#e8f0fe;--code:#f2f3f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:baseline;gap:16px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}
+header .meta{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 52px)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:16px;overflow:auto;max-height:calc(100vh - 52px);position:sticky;top:52px}
+input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--muted)}
+.tag:hover,.tag.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.doclist{list-style:none;margin:0;padding:0}
+.doclist li{padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:3px}
+.doclist li:hover{background:var(--bg)}
+.doclist li.on{background:var(--accent-soft)}
+.doclist .t{font-weight:600}
+.doclist .s{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doclist .d{color:var(--muted);font-size:11px;margin-top:2px}
+main{padding:26px 34px;max-width:900px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
+article h1{font-size:24px;margin:0 0 6px}
+article .meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+article h2,article h3{border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:26px}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,Monaco,monospace}
+pre code{background:none;padding:0}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 14px;background:var(--accent-soft);color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--bg)}
+a{color:var(--accent)}
+.src{display:inline-block;margin-top:24px;font-size:12px;color:var(--muted)}
+mark{background:#fff3a3;padding:0 1px}
+.empty{color:var(--muted);padding:30px;text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}main{padding:18px}}
+</style>
+</head>
+<body>
+<header><h1>我的知识库</h1><span class="meta">3 篇文档 · 5 个标签 · 构建于 2026-12-01 01:20</span></header>
+<div class="layout">
+<aside>
+<input type="search" id="q" placeholder="搜索标题、正文或标签…" autocomplete="off">
+<div class="tags" id="tags"></div>
+<ul class="doclist" id="list"></ul>
+</aside>
+<main id="article"></main>
+</div>
+<script>
+const DOCS = [{"path":"docs/guides/kb-usage.md","title":"知识库使用指南","tags":["知识库","指南"],"date":"2026-12-01","excerpt":"增量构建、搜索、标签过滤与 GitHub 同步的完整说明。","text":"知识库使用指南 增量迭代是怎么工作的 构建脚本会计算每个文档的 SHA 256 哈希，并和 .kb state.json 中的记录比对： 新增文档 ：解析并加入索引 内容变更 ：重新解析，更新摘要、标签和正文 未变化 ：直接复用缓存，不重复解析 已删除 ：从索引中移除 然后重新生成 kb/INDEX.md 、 kb/search index.json 和 kb/site/index.html 。 本地搜索 用浏览器打开 kb/site/index.html ： 顶部搜索框支持标题、正文、标签的全文匹配 标签按钮用于过滤 左侧列表点击即可阅读，右侧「查看源文档」跳回 Markdown 同步到 GitHub 它会：构建索引 → git add A → 提交 → git push 。如果没有变更则不会创建空提交。 如果只想本地提交： 强制全量重建 当你修改了构建脚本本身，或怀疑缓存不一致时：","html":"\u003ch1>知识库使用指南\u003c/h1>\n\u003ch2>增量迭代是怎么工作的\u003c/h2>\n\u003cp>构建脚本会计算每个文档的 SHA-256 哈希，并和 \u003ccode>.kb-state.json\u003c/code> 中的记录比对：\u003c/p>\n\u003cul>\u003cli>\u003cstrong>新增文档\u003c/strong>：解析并加入索引\u003c/li>\u003cli>\u003cstrong>内容变更\u003c/strong>：重新解析，更新摘要、标签和正文\u003c/li>\u003cli>\u003cstrong>未变化\u003c/strong>：直接复用缓存，不重复解析\u003c/li>\u003cli>\u003cstrong>已删除\u003c/strong>：从索引中移除\u003c/li>\u003c/ul>\n\u003cp>然后重新生成 \u003ccode>kb/INDEX.md\u003c/code>、\u003ccode>kb/search-index.json\u003c/code> 和 \u003ccode>kb/site/index.html\u003c/code>。\u003c/p>\n\u003ch2>本地搜索\u003c/h2>\n\u003cp>用浏览器打开 \u003ccode>kb/site/index.html\u003c/code>：\u003c/p>\n\u003cul>\u003cli>顶部搜索框支持标题、正文、标签的全文匹配\u003c/li>\u003cli>标签按钮用于过滤\u003c/li>\u003cli>左侧列表点击即可阅读，右侧「查看源文档」跳回 Markdown\u003c/li>\u003c/ul>\n\u003ch2>同步到 GitHub\u003c/h2>\n\u003cpre>\u003ccode class=\"language-bash\">python scripts/sync.py\u003c/code>\u003c/pre>\n\u003cp>它会：构建索引 → \u003ccode>git add -A\u003c/code> → 提交 → \u003ccode>git push\u003c/code>。如果没有变更则不会创建空提交。\u003c/p>\n\u003cp>如果只想本地提交：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">python scripts/sync.py --no-push\u003c/code>\u003c/pre>\n\u003ch2>强制全量重建\u003c/h2>\n\u003cp>当你修改了构建脚本本身，或怀疑缓存不一致时：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">python scripts/build_kb.py --force\u003c/code>\u003c/pre>"},{"path":"docs/notes/sample-note.md","title":"示例笔记：如何组织内容","tags":["笔记","示例"],"date":"2026-12-01","excerpt":"一篇用来演示标题、列表、引用、代码和表格渲染的示例笔记。","text":"示例笔记：如何组织内容 知识库不限定主题，建议按「领域/项目」建子目录，例如 docs/notes/ 、 docs/guides/ 。 写作建议 一个文件只讲一个主题 用 tags 标明属性，方便交叉检索 用 date 记录最后实质性更新的日期 长文拆成多篇，用 Markdown 链接互相关联 好的知识库不是一次建成的，而是随着每次阅读、修改和新增慢慢长出来的。 代码也能放进来 状态标记 状态 含义 草稿 还需补充 稳定 可长期参考 待归档 即将删除","html":"\u003ch1>示例笔记：如何组织内容\u003c/h1>\n\u003cp>知识库不限定主题，建议按「领域/项目」建子目录，例如 \u003ccode>docs/notes/\u003c/code>、\u003ccode>docs/guides/\u003c/code>。\u003c/p>\n\u003ch2>写作建议\u003c/h2>\n\u003cul>\u003cli>一个文件只讲一个主题\u003c/li>\u003cli>用 \u003ccode>tags\u003c/code> 标明属性，方便交叉检索\u003c/li>\u003cli>用 \u003ccode>date\u003c/code> 记录最后实质性更新的日期\u003c/li>\u003cli>长文拆成多篇，用 Markdown 链接互相关联\u003c/li>\u003c/ul>\n\u003cblockquote>好的知识库不是一次建成的，而是随着每次阅读、修改和新增慢慢长出来的。\u003c/blockquote>\n\u003ch2>代码也能放进来\u003c/h2>\n\u003cpre>\u003ccode class=\"language-python\">def hello(name: str) -&gt; str:\n    return f&quot;你好，{name}&quot;\u003c/code>\u003c/pre>\n\u003ch2>状态标记\u003c/h2>\n\u003ctable>\u003cthead>\u003ctr>\u003cth>状态\u003c/th>\u003cth>含义\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>草稿\u003c/td>\u003ctd>还需补充\u003c/td>\u003c/tr>\u003ctr>\u003ctd>稳定\u003c/td>\u003ctd>可长期参考\u003c/td>\u003c/tr>\u003ctr>\u003ctd>待归档\u003c/td>\u003ctd>即将删除\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>"},{"path":"docs/welcome.md","title":"欢迎使用本地知识库","tags":["知识库","入门"],"date":"2026-12-01","excerpt":"这个仓库是一个可迭代的本地知识库：文档是源，索引和站点自动生成。","text":"欢迎使用本地知识库 这是一个 文档驱动 的知识库： docs/ 里的 Markdown 是唯一数据源，其余内容都由脚本生成。 目录结构 路径 作用 docs/ 你写的源文档（Markdown） kb/INDEX.md 自动生成的 GitHub 可浏览索引 kb/search index.json 结构化索引，供其他工具消费 kb/site/index.html 本地可搜索的知识库站点 .kb state.json 增量构建缓存（记录文档哈希） scripts/ 构建与同步脚本 日常流程 1. 在 docs/ 中新增或修改 .md 文档。 2. 运行 python scripts/build kb.py ，只处理变化过的文档。 3. 运行 python scripts/sync.py ，提交并推送到 GitHub。 也可以直接双击 sync.bat （Windows），它会依次执行构建、提交、推送。 文档格式 在文档开头可选地写 frontmatter： 不写也能用：标题会取第一个 标题 或文件名，日期取文件修改时间。","html":"\u003ch1>欢迎使用本地知识库\u003c/h1>\n\u003cp>这是一个\u003cstrong>文档驱动\u003c/strong>的知识库：\u003ccode>docs/\u003c/code> 里的 Markdown 是唯一数据源，其余内容都由脚本生成。\u003c/p>\n\u003ch2>目录结构\u003c/h2>\n\u003ctable>\u003cthead>\u003ctr>\u003cth>路径\u003c/th>\u003cth>作用\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>\u003ccode>docs/\u003c/code>\u003c/td>\u003ctd>你写的源文档（Markdown）\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003ccode>kb/INDEX.md\u003c/code>\u003c/td>\u003ctd>自动生成的 GitHub 可浏览索引\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003ccode>kb/search-index.json\u003c/code>\u003c/td>\u003ctd>结构化索引，供其他工具消费\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003ccode>kb/site/index.html\u003c/code>\u003c/td>\u003ctd>本地可搜索的知识库站点\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003ccode>.kb-state.json\u003c/code>\u003c/td>\u003ctd>增量构建缓存（记录文档哈希）\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003ccode>scripts/\u003c/code>\u003c/td>\u003ctd>构建与同步脚本\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003ch2>日常流程\u003c/h2>\n\u003col>\u003cli>在 \u003ccode>docs/\u003c/code> 中新增或修改 \u003ccode>.md\u003c/code> 文档。\u003c/li>\u003cli>运行 \u003ccode>python scripts/build_kb.py\u003c/code>，只处理变化过的文档。\u003c/li>\u003cli>运行 \u003ccode>python scripts/sync.py\u003c/code>，提交并推送到 GitHub。\u003c/li>\u003c/ol>\n\u003cblockquote>也可以直接双击 \u003ccode>sync.bat\u003c/code>（Windows），它会依次执行构建、提交、推送。\u003c/blockquote>\n\u003ch2>文档格式\u003c/h2>\n\u003cp>在文档开头可选地写 frontmatter：\u003c/p>\n\u003cpre>\u003ccode class=\"language-yaml\">---\ntitle: 文档标题\ntags: 标签一, 标签二\ndate: 2026-12-01\ndescription: 一句话摘要\n---\u003c/code>\u003c/pre>\n\u003cp>不写也能用：标题会取第一个 \u003ccode># 标题\u003c/code> 或文件名，日期取文件修改时间。\u003c/p>"}];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let activeTag = '', query = '', activePath = null;
+function initTags(){
+  const counts = {};
+  DOCS.forEach(d => d.tags.forEach(t => counts[t] = (counts[t]||0)+1));
+  const box = document.getElementById('tags');
+  box.innerHTML = '<span class="tag on" data-tag="">全部 ' + DOCS.length + '</span>' +
+    Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([t,n]) => '<span class="tag" data-tag="'+esc(t)+'">'+esc(t)+' '+n+'</span>').join('');
+  box.querySelectorAll('.tag').forEach(el => el.onclick = () => {
+    activeTag = el.dataset.tag;
+    box.querySelectorAll('.tag').forEach(x => x.classList.toggle('on', x === el));
+    renderList();
+  });
+}
+function hl(s){
+  if(!query) return esc(s);
+  const i = s.toLowerCase().indexOf(query.toLowerCase());
+  if(i<0) return esc(s);
+  return esc(s.slice(0,i)) + '<mark>' + esc(s.slice(i,i+query.length)) + '</mark>' + esc(s.slice(i+query.length));
+}
+function renderList(){
+  const q = query.trim().toLowerCase();
+  const items = DOCS.filter(d =>
+    (!activeTag || d.tags.includes(activeTag)) &&
+    (!q || (d.title + ' ' + d.tags.join(' ') + ' ' + d.text).toLowerCase().includes(q))
+  );
+  document.getElementById('list').innerHTML = items.length ? items.map(d =>
+    '<li data-path="'+esc(d.path)+'" class="'+(d.path===activePath?'on':'')+'"><div class="t">'+hl(d.title)+'</div><div class="s">'+hl(d.excerpt)+'</div><div class="d">'+esc(d.date)+(d.tags.length?' · '+d.tags.map(esc).join(', '):'')+'</div></li>'
+  ).join('') : '<li class="empty">没有匹配的文档</li>';
+  document.querySelectorAll('#list li[data-path]').forEach(li => li.onclick = () => show(li.dataset.path));
+}
+function show(path){
+  const d = DOCS.find(x => x.path === path);
+  if(!d) return;
+  activePath = path;
+  document.getElementById('article').innerHTML =
+    '<article><h1>'+esc(d.title)+'</h1><div class="meta">'+esc(d.date)+(d.tags.length?' · '+d.tags.map(esc).join(' · '):'')+' · '+esc(d.path)+'</div>'+
+    d.html + '<a class="src" href="../../'+esc(d.path)+'" target="_blank">查看源文档 ↗</a></article>';
+  renderList();
+}
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); renderList(); });
+initTags();
+renderList();
+if(DOCS.length) show(DOCS[0].path);
+</script>
+</body>
+</html>

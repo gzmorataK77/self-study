@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "last_build": "2026-12-01 01:20",
+  "docs": {
+    "docs/guides/kb-usage.md": {
+      "hash": "041894b66c8207742f3db4119623ff605252463741896a4addcd346e92d1f21b",
+      "path": "docs/guides/kb-usage.md",
+      "title": "知识库使用指南",
+      "tags": [
+        "知识库",
+        "指南"
+      ],
+      "date": "2026-12-01",
+      "excerpt": "增量构建、搜索、标签过滤与 GitHub 同步的完整说明。",
+      "text": "知识库使用指南 增量迭代是怎么工作的 构建脚本会计算每个文档的 SHA 256 哈希，并和 .kb state.json 中的记录比对： 新增文档 ：解析并加入索引 内容变更 ：重新解析，更新摘要、标签和正文 未变化 ：直接复用缓存，不重复解析 已删除 ：从索引中移除 然后重新生成 kb/INDEX.md 、 kb/search index.json 和 kb/site/index.html 。 本地搜索 用浏览器打开 kb/site/index.html ： 顶部搜索框支持标题、正文、标签的全文匹配 标签按钮用于过滤 左侧列表点击即可阅读，右侧「查看源文档」跳回 Markdown 同步到 GitHub 它会：构建索引 → git add A → 提交 → git push 。如果没有变更则不会创建空提交。 如果只想本地提交： 强制全量重建 当你修改了构建脚本本身，或怀疑缓存不一致时：",
+      "html": "<h1>知识库使用指南</h1>\n<h2>增量迭代是怎么工作的</h2>\n<p>构建脚本会计算每个文档的 SHA-256 哈希，并和 <code>.kb-state.json</code> 中的记录比对：</p>\n<ul><li><strong>新增文档</strong>：解析并加入索引</li><li><strong>内容变更</strong>：重新解析，更新摘要、标签和正文</li><li><strong>未变化</strong>：直接复用缓存，不重复解析</li><li><strong>已删除</strong>：从索引中移除</li></ul>\n<p>然后重新生成 <code>kb/INDEX.md</code>、<code>kb/search-index.json</code> 和 <code>kb/site/index.html</code>。</p>\n<h2>本地搜索</h2>\n<p>用浏览器打开 <code>kb/site/index.html</code>：</p>\n<ul><li>顶部搜索框支持标题、正文、标签的全文匹配</li><li>标签按钮用于过滤</li><li>左侧列表点击即可阅读，右侧「查看源文档」跳回 Markdown</li></ul>\n<h2>同步到 GitHub</h2>\n<pre><code class=\"language-bash\">python scripts/sync.py</code></pre>\n<p>它会：构建索引 → <code>git add -A</code> → 提交 → <code>git push</code>。如果没有变更则不会创建空提交。</p>\n<p>如果只想本地提交：</p>\n<pre><code class=\"language-bash\">python scripts/sync.py --no-push</code></pre>\n<h2>强制全量重建</h2>\n<p>当你修改了构建脚本本身，或怀疑缓存不一致时：</p>\n<pre><code class=\"language-bash\">python scripts/build_kb.py --force</code></pre>"
+    },
+    "docs/notes/sample-note.md": {
+      "hash": "f0ac6aa680e704547a0dc925338b6538f8fa3af52f063e25220a6ea497a25935",
+      "path": "docs/notes/sample-note.md",
+      "title": "示例笔记：如何组织内容",
+      "tags": [
+        "笔记",
+        "示例"
+      ],
+      "date": "2026-12-01",
+      "excerpt": "一篇用来演示标题、列表、引用、代码和表格渲染的示例笔记。",
+      "text": "示例笔记：如何组织内容 知识库不限定主题，建议按「领域/项目」建子目录，例如 docs/notes/ 、 docs/guides/ 。 写作建议 一个文件只讲一个主题 用 tags 标明属性，方便交叉检索 用 date 记录最后实质性更新的日期 长文拆成多篇，用 Markdown 链接互相关联 好的知识库不是一次建成的，而是随着每次阅读、修改和新增慢慢长出来的。 代码也能放进来 状态标记 状态 含义 草稿 还需补充 稳定 可长期参考 待归档 即将删除",
+      "html": "<h1>示例笔记：如何组织内容</h1>\n<p>知识库不限定主题，建议按「领域/项目」建子目录，例如 <code>docs/notes/</code>、<code>docs/guides/</code>。</p>\n<h2>写作建议</h2>\n<ul><li>一个文件只讲一个主题</li><li>用 <code>tags</code> 标明属性，方便交叉检索</li><li>用 <code>date</code> 记录最后实质性更新的日期</li><li>长文拆成多篇，用 Markdown 链接互相关联</li></ul>\n<blockquote>好的知识库不是一次建成的，而是随着每次阅读、修改和新增慢慢长出来的。</blockquote>\n<h2>代码也能放进来</h2>\n<pre><code class=\"language-python\">def hello(name: str) -&gt; str:\n    return f&quot;你好，{name}&quot;</code></pre>\n<h2>状态标记</h2>\n<table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td>草稿</td><td>还需补充</td></tr><tr><td>稳定</td><td>可长期参考</td></tr><tr><td>待归档</td><td>即将删除</td></tr></tbody></table>"
+    },
+    "docs/welcome.md": {
+      "hash": "61061b6697f77c94a9f7b24b2e401bc4bce3cbf512ca528ae8c3d56dff63c0f1",
+      "path": "docs/welcome.md",
+      "title": "欢迎使用本地知识库",
+      "tags": [
+        "知识库",
+        "入门"
+      ],
+      "date": "2026-12-01",
+      "excerpt": "这个仓库是一个可迭代的本地知识库：文档是源，索引和站点自动生成。",
+      "text": "欢迎使用本地知识库 这是一个 文档驱动 的知识库： docs/ 里的 Markdown 是唯一数据源，其余内容都由脚本生成。 目录结构 路径 作用 docs/ 你写的源文档（Markdown） kb/INDEX.md 自动生成的 GitHub 可浏览索引 kb/search index.json 结构化索引，供其他工具消费 kb/site/index.html 本地可搜索的知识库站点 .kb state.json 增量构建缓存（记录文档哈希） scripts/ 构建与同步脚本 日常流程 1. 在 docs/ 中新增或修改 .md 文档。 2. 运行 python scripts/build kb.py ，只处理变化过的文档。 3. 运行 python scripts/sync.py ，提交并推送到 GitHub。 也可以直接双击 sync.bat （Windows），它会依次执行构建、提交、推送。 文档格式 在文档开头可选地写 frontmatter： 不写也能用：标题会取第一个 标题 或文件名，日期取文件修改时间。",
+      "html": "<h1>欢迎使用本地知识库</h1>\n<p>这是一个<strong>文档驱动</strong>的知识库：<code>docs/</code> 里的 Markdown 是唯一数据源，其余内容都由脚本生成。</p>\n<h2>目录结构</h2>\n<table><thead><tr><th>路径</th><th>作用</th></tr></thead><tbody><tr><td><code>docs/</code></td><td>你写的源文档（Markdown）</td></tr><tr><td><code>kb/INDEX.md</code></td><td>自动生成的 GitHub 可浏览索引</td></tr><tr><td><code>kb/search-index.json</code></td><td>结构化索引，供其他工具消费</td></tr><tr><td><code>kb/site/index.html</code></td><td>本地可搜索的知识库站点</td></tr><tr><td><code>.kb-state.json</code></td><td>增量构建缓存（记录文档哈希）</td></tr><tr><td><code>scripts/</code></td><td>构建与同步脚本</td></tr></tbody></table>\n<h2>日常流程</h2>\n<ol><li>在 <code>docs/</code> 中新增或修改 <code>.md</code> 文档。</li><li>运行 <code>python scripts/build_kb.py</code>，只处理变化过的文档。</li><li>运行 <code>python scripts/sync.py</code>，提交并推送到 GitHub。</li></ol>\n<blockquote>也可以直接双击 <code>sync.bat</code>（Windows），它会依次执行构建、提交、推送。</blockquote>\n<h2>文档格式</h2>\n<p>在文档开头可选地写 frontmatter：</p>\n<pre><code class=\"language-yaml\">---\ntitle: 文档标题\ntags: 标签一, 标签二\ndate: 2026-12-01\ndescription: 一句话摘要\n---</code></pre>\n<p>不写也能用：标题会取第一个 <code># 标题</code> 或文件名，日期取文件修改时间。</p>"
+    }
+  }
+}
